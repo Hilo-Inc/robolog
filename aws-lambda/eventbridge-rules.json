@@ -1,0 +1,55 @@
+{
+  "stop_rule": {
+    "name": "ec2-stop-schedule",
+    "description": "Stop EC2 instances at 7 PM PST/PDT daily",
+    "schedule_expression": "cron(0 3 * * ? *)",
+    "comment": "03:00 UTC = 7 PM PST (winter) / 8 PM PDT (summer)",
+    "target_input": {
+      "action": "stop",
+      "instance_ids": ["i-XXXXXXXXXXXXX"]
+    }
+  },
+  "start_rule": {
+    "name": "ec2-start-schedule",
+    "description": "Start EC2 instances at 8 AM EST weekdays only",
+    "schedule_expression": "cron(0 13 ? * MON-FRI *)",
+    "comment": "13:00 UTC = 8 AM EST (winter) / 9 AM EDT (summer), Mon-Fri only",
+    "target_input": {
+      "action": "start",
+      "instance_ids": ["i-XXXXXXXXXXXXX"]
+    }
+  },
+  "schedule_explanation": {
+    "start_time": {
+      "desired": "8 AM Eastern Time",
+      "utc_time": "13:00 UTC (EST) / 12:00 UTC (EDT)",
+      "days": "Monday through Friday only (no weekends)"
+    },
+    "stop_time": {
+      "desired": "7 PM Pacific Time",
+      "utc_time": "03:00 UTC next day (PST) / 02:00 UTC next day (PDT)",
+      "days": "Every day"
+    }
+  },
+  "example_schedules": {
+    "every_30_minutes": "rate(30 minutes)",
+    "every_hour": "rate(1 hour)",
+    "every_day_at_noon": "cron(0 12 * * ? *)",
+    "weekdays_9am": "cron(0 9 ? * MON-FRI *)",
+    "first_day_of_month": "cron(0 12 1 * ? *)",
+    "every_15_minutes_business_hours": "cron(0/15 9-17 ? * MON-FRI *)"
+  },
+  "timezone_reference": {
+    "note": "EventBridge uses UTC time",
+    "conversions": {
+      "EST_to_UTC": "Add 5 hours (winter)",
+      "EDT_to_UTC": "Add 4 hours (summer)",
+      "PST_to_UTC": "Add 8 hours (winter)",
+      "PDT_to_UTC": "Add 7 hours (summer)"
+    },
+    "daylight_saving_notes": {
+      "EST_EDT": "Second Sunday in March to first Sunday in November",
+      "PST_PDT": "Second Sunday in March to first Sunday in November"
+    }
+  }
+}
