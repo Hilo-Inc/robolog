@@ -4,6 +4,17 @@
 
 Robolog automatically monitors your Linux system logs, detects critical issues, and sends intelligent summaries to Discord (or other webhook service) using AI analysis powered by Ollama and Gemma 3n (default).
 
+## Local model downloads
+
+For Gemma 4 choices, runtime recommendations, and the code review, see [Local model review and download tool](docs/local-model-review.md). With Node 20+ and Ollama running, preview a choice using the memory and disk available for the model on the Ollama machine:
+
+```bash
+node scripts/model-manager.mjs recommend --memory-gib 8 --disk-gib 10
+node scripts/model-manager.mjs pull auto --memory-gib 8 --disk-gib 10
+```
+
+Budgets are planning estimates in GiB. Downloads stay on the Ollama machine. The tool does not automatically activate a model; see the guide for container limits and activation.
+
 ## 📦 Quick Installation (Linux)
 
 ### 🚀 Native Installation (Recommended - No Docker Required)
