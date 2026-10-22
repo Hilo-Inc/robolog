@@ -1,5 +1,5 @@
 # Assuming a base image like this
-FROM node:20-alpine
+FROM node:24-alpine
 
 # ✅ BEST PRACTICE: Add curl for consistent health checks
 RUN apk add --no-cache curl
