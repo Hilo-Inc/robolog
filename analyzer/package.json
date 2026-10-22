@@ -6,15 +6,12 @@
   "main": "analyze.js",
   "scripts": {
     "start": "node analyzer.js",
-    "dev": "nodemon analyzer.js"
+    "dev": "node --watch analyzer.js"
   },
   "dependencies": {
     "express": "^4.19.2",
     "node-fetch": "^3.3.2",
     "socket.io": "^4.7.5"
-  },
-  "devDependencies": {
-    "nodemon": "^3.0.2"
   },
   "license": "MIT"
 }
