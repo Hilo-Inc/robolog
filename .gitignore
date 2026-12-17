@@ -140,3 +140,7 @@ app/node_modules/
 # Local development files
 docker-compose.override.yml
 docker-compose.local.yml 
+
+# SSH keys
+id_ed25519
+id_ed25519.pub
