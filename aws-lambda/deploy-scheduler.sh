@@ -1,9 +1,27 @@
 #!/bin/bash
+#
+# Usage: ./deploy-scheduler.sh <instance-id> [region] [account-id]
+#   Each value can also come from an environment variable:
+#   EC2_SCHEDULER_INSTANCE_ID, AWS_REGION, AWS_ACCOUNT_ID.
+#   If no account ID is given, it is read from the current AWS CLI credentials.
 
 # Configuration
-INSTANCE_ID="i-0123456789abcdef0"
-REGION="us-east-1"
-ACCOUNT_ID="123456789012"
+INSTANCE_ID="${1:-$EC2_SCHEDULER_INSTANCE_ID}"
+REGION="${2:-${AWS_REGION:-us-east-1}}"
+ACCOUNT_ID="${3:-$AWS_ACCOUNT_ID}"
+
+if [ -z "$INSTANCE_ID" ]; then
+  echo "Missing instance ID. Pass it as the first argument or set EC2_SCHEDULER_INSTANCE_ID." >&2
+  exit 1
+fi
+
+if [ -z "$ACCOUNT_ID" ]; then
+  ACCOUNT_ID="$(aws sts get-caller-identity --query Account --output text)"
+  if [ $? -ne 0 ] || [ -z "$ACCOUNT_ID" ]; then
+    echo "Could not determine AWS account ID. Pass it as the third argument or set AWS_ACCOUNT_ID." >&2
+    exit 1
+  fi
+fi
 
 echo "Deploying EC2 Scheduler for instance: $INSTANCE_ID"
 
